@@ -1,0 +1,108 @@
+<div class="header">
+    <div>
+        <h1>Solicitudes</h1>
+        <p>Consulta, filtra y revisa solicitudes internas.</p>
+    </div>
+
+    @if (isAdmin()) {
+    <a class="btn primary" routerLink="/solicitudes/nueva">
+        Nueva solicitud
+    </a>
+    }
+</div>
+
+<section class="filters">
+    <input type="text" placeholder="Buscar por código, título, descripción o responsable" [(ngModel)]="query.texto"
+        (keyup.enter)="buscar()" />
+
+    <select [(ngModel)]="query.estado">
+        <option value="">Todos los estados</option>
+
+        @for (estado of estados; track estado) {
+        <option [value]="estado">{{ estado }}</option>
+        }
+    </select>
+
+    <select [(ngModel)]="query.prioridad">
+        <option value="">Todas las prioridades</option>
+
+        @for (prioridad of prioridades; track prioridad) {
+        <option [value]="prioridad">{{ prioridad }}</option>
+        }
+    </select>
+
+    <button type="button" class="btn" (click)="buscar()">Buscar</button>
+    <button type="button" class="btn secondary" (click)="limpiarFiltros()">Limpiar</button>
+</section>
+
+@if (loading) {
+<div class="loading-overlay">
+    <div class="spinner"></div>
+</div>
+} @else if (solicitudes.length === 0) {
+<div class="empty">
+    No hay solicitudes para mostrar.
+</div>
+} @else {
+<table>
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Título</th>
+            <th>Área</th>
+            <th>Prioridad</th>
+            <th>Estado</th>
+            <th>Responsable</th>
+            <th>Vencimiento</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @for (solicitud of solicitudes; track solicitud.id) {
+        <tr [class.critica]="solicitud.prioridad === 'Critica'" [class.vencida]="solicitud.estaVencida">
+            <td>{{ solicitud.codigo }}</td>
+            <td>{{ solicitud.titulo }}</td>
+            <td>{{ solicitud.area }}</td>
+            <td>
+                <span class="badge prioridad">
+                    {{ solicitud.prioridad }}
+                </span>
+            </td>
+            <td>
+                <span class="badge estado">
+                    {{ solicitud.estado }}
+                </span>
+            </td>
+            <td>{{ solicitud.responsable || 'Sin asignar' }}</td>
+            <td>{{ formatDate(solicitud.fechaVencimiento) }}</td>
+            <td class="actions">
+                <a [routerLink]="['/solicitudes', solicitud.id]">
+                    Ver
+                </a>
+
+                @if (isAdmin() && solicitud.estado !== 'Cerrada') {
+                <a [routerLink]="['/solicitudes', solicitud.id, 'editar']">
+                    Editar
+                </a>
+                }
+            </td>
+        </tr>
+        }
+    </tbody>
+</table>
+
+<div class="pagination">
+    <button type="button" class="btn" (click)="paginaAnterior()" [disabled]="!puedeIrAnterior()">
+        Anterior
+    </button>
+
+    <span>
+        Página {{ query.page ?? 1 }} de {{ totalPages }} | Total: {{ totalItems }}
+    </span>
+
+    <button type="button" class="btn" (click)="siguientePagina()" [disabled]="!puedeIrSiguiente()">
+        Siguiente
+    </button>
+</div>
+}

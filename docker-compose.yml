@@ -1,0 +1,41 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: gestor_sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: "Admin123*Sql"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+
+  backend:
+    build:
+      context: ./backend/GestorSolicitudes.Api/GestorSolicitudes.Api
+      dockerfile: Dockerfile
+    container_name: gestor_backend
+    depends_on:
+      - sqlserver
+    environment:
+      ASPNETCORE_URLS: "http://+:8080"
+      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=GestorSolicitudesDb;User Id=sa;Password=Admin123*Sql;TrustServerCertificate=True;"
+      JwtSettings__SecretKey: "GESTOR_SOLICITUDES_SUPER_SECRET_KEY_2026"
+      JwtSettings__Issuer: "GestorSolicitudesApi"
+      JwtSettings__Audience: "GestorSolicitudesFrontend"
+      JwtSettings__ExpirationMinutes: "120"
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build:
+      context: ./frontend/gestor-solicitudes-web
+      dockerfile: Dockerfile
+    container_name: gestor_frontend
+    depends_on:
+      - backend
+    ports:
+      - "4200:80"
+
+volumes:
+  sqlserver_data:

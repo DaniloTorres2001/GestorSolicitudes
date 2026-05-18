@@ -1,0 +1,36 @@
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    background: #1f2937;
+    color: white;
+
+    h2 {
+        margin: 0;
+    }
+
+    button {
+        padding: 8px 14px;
+        border: 0;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+}
+
+.menu {
+    display: flex;
+    gap: 16px;
+    padding: 12px 24px;
+    background: #f3f4f6;
+
+    a {
+        color: #1f2937;
+        text-decoration: none;
+        font-weight: 600;
+    }
+}
+
+.content {
+    padding: 24px;
+}

@@ -1,0 +1,21 @@
+<header class="topbar">
+    <div>
+        <h2>Gestor de Solicitudes</h2>
+        <small>Usuario: {{ user()?.username }} | Rol: {{ user()?.rol }}</small>
+    </div>
+
+    <button type="button" (click)="logout()">Cerrar sesión</button>
+</header>
+
+<nav class="menu">
+    <a routerLink="/dashboard">Dashboard</a>
+    <a routerLink="/solicitudes">Solicitudes</a>
+
+    @if (isAdmin()) {
+    <a routerLink="/solicitudes/nueva">Nueva solicitud</a>
+    }
+</nav>
+
+<main class="content">
+    <router-outlet></router-outlet>
+</main>

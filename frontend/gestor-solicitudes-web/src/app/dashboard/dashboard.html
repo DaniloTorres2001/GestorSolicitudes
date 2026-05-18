@@ -1,0 +1,34 @@
+<h1>Dashboard</h1>
+
+@if (resumen) {
+
+<div class="cards">
+
+    <div class="card">
+        <h3>Total</h3>
+        <span>{{ resumen.totalSolicitudes }}</span>
+    </div>
+
+    <div class="card">
+        <h3>Abiertas</h3>
+        <span>{{ resumen.abiertas }}</span>
+    </div>
+
+    <div class="card">
+        <h3>Críticas</h3>
+        <span>{{ resumen.criticas }}</span>
+    </div>
+
+    <div class="card">
+        <h3>Vencidas</h3>
+        <span>{{ resumen.vencidas }}</span>
+    </div>
+
+    <div class="card">
+        <h3>Cerradas</h3>
+        <span>{{ resumen.cerradas }}</span>
+    </div>
+
+</div>
+
+}

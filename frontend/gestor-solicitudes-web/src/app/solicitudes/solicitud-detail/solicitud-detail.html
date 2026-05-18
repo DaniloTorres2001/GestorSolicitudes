@@ -1,0 +1,89 @@
+@if (loading) {
+<div class="loading-overlay">
+    <div class="spinner"></div>
+</div>
+} @else if (errorMessage) {
+<div class="error">{{ errorMessage }}</div>
+} @else if (solicitud) {
+<div class="header">
+    <div>
+        <h1>{{ solicitud.codigo }}</h1>
+        <p>{{ solicitud.titulo }}</p>
+    </div>
+
+    <a class="btn" routerLink="/solicitudes">Volver</a>
+</div>
+
+<section class="card">
+    <h2>Información general</h2>
+
+    <div class="grid">
+        <p><strong>Descripción:</strong> {{ solicitud.descripcion }}</p>
+        <p><strong>Área:</strong> {{ solicitud.area }}</p>
+        <p><strong>Prioridad:</strong> {{ solicitud.prioridad }}</p>
+        <p><strong>Estado:</strong> {{ solicitud.estado }}</p>
+        <p><strong>Responsable:</strong> {{ solicitud.responsable || 'Sin asignar' }}</p>
+        <p><strong>Creación:</strong> {{ formatDateTime(solicitud.fechaCreacion) }}</p>
+        <p><strong>Vencimiento:</strong> {{ formatDate(solicitud.fechaVencimiento) }}</p>
+        <p><strong>Cierre:</strong> {{ formatDateTime(solicitud.fechaCierre) }}</p>
+    </div>
+</section>
+
+@if (solicitud.estado !== 'Cerrada') {
+<section class="card">
+    <h2>Cambiar estado</h2>
+
+    <div class="state-form">
+        <select [(ngModel)]="estadoNuevo">
+            @for (estado of estados; track estado) {
+            <option [value]="estado">{{ estado }}</option>
+            }
+        </select>
+
+        <input type="text" placeholder="Comentario opcional" [(ngModel)]="comentario" />
+
+        <button type="button" (click)="cambiarEstado()" [disabled]="savingEstado">
+            {{ savingEstado ? 'Guardando...' : 'Actualizar estado' }}
+        </button>
+    </div>
+
+    @if (estadoNuevo === 'Cerrada') {
+    <small class="warning">
+        El comentario es obligatorio para cerrar la solicitud.
+    </small>
+    }
+</section>
+}
+
+<section class="card">
+    <h2>Historial de cambios</h2>
+
+    @if (solicitud.historial.length === 0) {
+    <p>No hay cambios registrados.</p>
+    } @else {
+    <table>
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Usuario</th>
+                <th>Estado anterior</th>
+                <th>Estado nuevo</th>
+                <th>Comentario</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @for (item of solicitud.historial; track item.id) {
+            <tr>
+                <td>{{ formatDateTime(item.fechaCambio) }}</td>
+                <td>{{ item.usuario }}</td>
+                <td>{{ item.estadoAnterior }}</td>
+                <td>{{ item.estadoNuevo }}</td>
+                <td>{{ item.comentario || '-' }}</td>
+            </tr>
+            }
+        </tbody>
+    </table>
+    }
+</section>
+}

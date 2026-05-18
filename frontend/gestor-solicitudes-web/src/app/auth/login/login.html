@@ -1,0 +1,33 @@
+<div class="login-page">
+    <form class="login-card" [formGroup]="form" (ngSubmit)="login()">
+        <h1>Gestor de Solicitudes</h1>
+        <p>Inicia sesión para continuar</p>
+
+        <label>Usuario</label>
+        <input type="text" formControlName="username" />
+
+        @if (form.controls.username.touched && form.controls.username.invalid) {
+        <small>El usuario es obligatorio.</small>
+        }
+
+        <label>Contraseña</label>
+        <input type="password" formControlName="password" />
+
+        @if (form.controls.password.touched && form.controls.password.invalid) {
+        <small>La contraseña es obligatoria.</small>
+        }
+
+        @if (errorMessage) {
+        <div class="error">{{ errorMessage }}</div>
+        }
+
+        <button type="submit" [disabled]="loading">
+            {{ loading ? 'Ingresando...' : 'Ingresar' }}
+        </button>
+
+       <!-- <div class="credentials">
+            <span>admin /Admin123*</span>
+            <span>operador /Operador123*</span>
+        </div> -->
+    </form>
+</div>

@@ -1,0 +1,84 @@
+<div class="form-header">
+    <h1>{{ isEdit ? 'Editar solicitud' : 'Nueva solicitud' }}</h1>
+    <p>Complete la información requerida.</p>
+</div>
+
+@if (loading) {
+<div class="loading-overlay">
+    <div class="spinner"></div>
+</div>
+} @else {
+<form class="form-card" [formGroup]="form" (ngSubmit)="guardar()">
+    @if (errorMessage) {
+    <div class="error">{{ errorMessage }}</div>
+    }
+
+    <label>Título</label>
+    <input type="text" formControlName="titulo" />
+
+    @if (form.controls.titulo.touched && form.controls.titulo.invalid) {
+    <small>El título es obligatorio y máximo de 120 caracteres.</small>
+    }
+
+    <label>Descripción</label>
+    <textarea rows="4" formControlName="descripcion"></textarea>
+
+    @if (form.controls.descripcion.touched && form.controls.descripcion.invalid) {
+    <small>La descripción es obligatoria.</small>
+    }
+
+    <div class="grid">
+        <div>
+            <label>Área</label>
+            <select formControlName="area">
+                <option value="">Seleccione</option>
+
+                @for (area of areas; track area) {
+                <option [value]="area">{{ area }}</option>
+                }
+            </select>
+
+            @if (form.controls.area.touched && form.controls.area.invalid) {
+            <small>El área es obligatoria.</small>
+            }
+        </div>
+
+        <div>
+            <label>Prioridad</label>
+            <select formControlName="prioridad">
+                <option value="">Seleccione</option>
+
+                @for (prioridad of prioridades; track prioridad) {
+                <option [value]="prioridad">{{ prioridad }}</option>
+                }
+            </select>
+
+            @if (form.controls.prioridad.touched && form.controls.prioridad.invalid) {
+            <small>La prioridad es obligatoria.</small>
+            }
+        </div>
+    </div>
+
+    <div class="grid">
+        <div>
+            <label>Responsable</label>
+            <input type="text" formControlName="responsable" />
+        </div>
+
+        <div>
+            <label>Fecha vencimiento</label>
+            <input type="date" formControlName="fechaVencimiento" [min]="minFechaVencimiento" />
+        </div>
+    </div>
+
+    <div class="actions">
+        <button type="button" class="secondary" (click)="cancelar()">
+            Cancelar
+        </button>
+
+        <button type="submit" [disabled]="saving">
+            {{ saving ? 'Guardando...' : 'Guardar' }}
+        </button>
+    </div>
+</form>
+}

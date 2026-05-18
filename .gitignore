@@ -1,0 +1,27 @@
+# .NET
+bin/
+obj/
+.vs/
+
+# Angular
+node_modules/
+.angular/
+dist/
+
+# Docker
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# SQL
+*.mdf
+*.ldf
+
+# Secrets
+appsettings.Development.json

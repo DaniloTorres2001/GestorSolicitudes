@@ -1,0 +1,6 @@
+@GestorSolicitudes.Api_HostAddress = http://localhost:5199
+
+GET {{GestorSolicitudes.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
